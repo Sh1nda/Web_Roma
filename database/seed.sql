@@ -1,46 +1,48 @@
--- database/seed.sql
--- Начальные данные
+SET client_encoding = 'UTF8';
 
 -- ADMIN USER
-INSERT INTO "User" (email, password, name, role)
+INSERT INTO "User" (email, password, name, role, "createdAt", "updatedAt")
 VALUES (
-    'admin@coffee-shop.local',
-    '$2a$10$uQ1mQ8p0xkYpZx7BqXc9Uu0kzQ0wQ9Yg8xJqv8zjYy2mV8u0yXx3e', -- bcrypt hash "admin123"
+    'admin@sneakerstore.com',
+    '$2a$10$uQ1mQ8p0xkYpZx7BqXc9Uu0kzQ0wQ9Yg8xJqv8zjYy2mV8u0yXx3e',
     'Admin',
-    'ADMIN'
+    'ADMIN',
+    NOW(),
+    NOW()
 );
 
 -- CATEGORIES
-INSERT INTO "Category" (name, slug)
+INSERT INTO "Category" (name, slug, "createdAt", "updatedAt")
 VALUES
-    ('Кофемолки', 'grinders'),
-    ('Турки и гейзеры', 'brewers'),
-    ('Фильтры и аксессуары', 'filters-accessories'),
-    ('Чашки и кружки', 'cups-mugs');
+    ('Кроссовки', 'sneakers', NOW(), NOW()),
+    ('Баскетбольная обувь', 'basketball', NOW(), NOW()),
+    ('Беговые кроссовки', 'running', NOW(), NOW()),
+    ('Одежда', 'clothing', NOW(), NOW()),
+    ('Аксессуары', 'accessories', NOW(), NOW());
 
 -- PRODUCTS
-INSERT INTO "Product" (name, slug, description, price, stock, "imageUrl", "categoryId")
+INSERT INTO "Product" (name, slug, description, price, stock, "imageUrl", "categoryId", "createdAt", "updatedAt")
 VALUES
-    ('Ручная кофемолка Hario Mini Mill', 'hario-mini-mill',
-     'Компактная ручная кофемолка для свежемолотого кофе дома и в путешествиях.',
-     59.90, 20, '/images/hario-mini-mill.jpg', 1),
+    ('Nike Air Max 97', 'nike-air-max-97',
+     'Легендарные кроссовки Nike Air Max 97 с волнообразным дизайном и воздушной подушкой по всей длине.',
+     199.00, 15, '/images/air-max-97.jpg', 1, NOW(), NOW()),
 
-    ('Электрическая кофемолка Baratza Encore', 'baratza-encore',
-     'Надёжная электрическая кофемолка для фильтра и альтернативных методов заваривания.',
-     189.00, 10, '/images/baratza-encore.jpg', 1),
+    ('Adidas Yeezy Boost 350 V2', 'yeezy-boost-350-v2',
+     'Одна из самых популярных моделей Yeezy с фирменной подошвой Boost.',
+     299.00, 8, '/images/yeezy-350.jpg', 1, NOW(), NOW()),
 
-    ('Турка медная классическая 300 мл', 'copper-cezve-300',
-     'Традиционная медная турка для приготовления ароматного кофе по-восточному.',
-     29.50, 30, '/images/copper-cezve-300.jpg', 2),
+    ('Jordan 1 Retro High', 'jordan-1-retro-high',
+     'Культовые баскетбольные кроссовки Jordan 1 в классической расцветке.',
+     249.00, 12, '/images/jordan-1.jpg', 2, NOW(), NOW()),
 
-    ('Френч-пресс 600 мл', 'french-press-600',
-     'Стеклянный френч-пресс для заваривания кофе и чая.',
-     24.90, 25, '/images/french-press-600.jpg', 2),
+    ('Nike ZoomX Vaporfly Next%', 'nike-zoomx-vaporfly',
+     'Профессиональные беговые кроссовки для максимальной скорости и эффективности.',
+     239.00, 10, '/images/vaporfly.jpg', 3, NOW(), NOW()),
 
-    ('Бумажные фильтры №4 (100 шт.)', 'paper-filters-4',
-     'Классические бумажные фильтры для капельных кофеварок и воронок.',
-     6.90, 100, '/images/paper-filters-4.jpg', 3),
+    ('Футболка Nike Sportswear', 'nike-sportswear-tee',
+     'Классическая хлопковая футболка Nike для повседневного стиля.',
+     39.90, 50, '/images/nike-tee.jpg', 4, NOW(), NOW()),
 
-    ('Керамическая кружка 300 мл', 'ceramic-mug-300',
-     'Удобная керамическая кружка для ежедневного использования.',
-     9.90, 50, '/images/ceramic-mug-300.jpg', 4);
+    ('Кепка Adidas Originals', 'adidas-originals-cap',
+     'Стильная кепка Adidas Originals с логотипом Trefoil.',
+     29.90, 40, '/images/adidas-cap.jpg', 5, NOW(), NOW());

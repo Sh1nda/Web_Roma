@@ -1,5 +1,6 @@
 // backend/src/utils/password.js
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt');
+
 
 /**
  * Хэширование пароля пользователя.

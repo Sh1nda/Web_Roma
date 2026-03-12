@@ -15,11 +15,13 @@ export default function AdminUsers() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-amber-800 mb-6">Пользователи</h1>
+      <h1 className="text-3xl font-bold text-blue-700 mb-6">
+        Пользователи
+      </h1>
 
-      <table className="w-full bg-white shadow-md rounded-lg">
+      <table className="w-full bg-white shadow-md rounded-lg border border-gray-200">
         <thead>
-          <tr className="bg-gray-200 text-left">
+          <tr className="bg-gray-100 text-left">
             <th className="p-3">ID</th>
             <th className="p-3">Email</th>
             <th className="p-3">Имя</th>

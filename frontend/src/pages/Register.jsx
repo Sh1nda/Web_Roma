@@ -19,7 +19,9 @@ export default function Register() {
 
   return (
     <div className="container py-10 max-w-md">
-      <h1 className="text-3xl font-bold mb-6 text-amber-800">Регистрация</h1>
+      <h1 className="text-3xl font-bold mb-6 text-blue-700">
+        Создание аккаунта
+      </h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
@@ -44,7 +46,9 @@ export default function Register() {
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button className="btn btn-primary w-full">Создать аккаунт</button>
+        <button className="btn bg-blue-600 text-white hover:bg-blue-700 w-full">
+          Зарегистрироваться
+        </button>
       </form>
     </div>
   );

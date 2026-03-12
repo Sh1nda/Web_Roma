@@ -5,7 +5,7 @@ export default function CategoryList({ categories, onSelect }) {
         <button
           key={c.id}
           onClick={() => onSelect(c.id)}
-          className="btn btn-secondary"
+          className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition"
         >
           {c.name}
         </button>

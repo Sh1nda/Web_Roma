@@ -8,40 +8,77 @@ export default function Navbar() {
   return (
     <nav className="bg-white shadow-md py-4">
       <div className="container flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold text-amber-800">
-          Coffee Shop
+
+        {/* Лого */}
+        <Link to="/" className="text-2xl font-bold text-blue-700">
+          Sneaker Store
         </Link>
 
-        <div className="flex gap-6 items-center text-gray-700">
+        <div className="flex gap-4 items-center text-gray-700">
 
-          <Link to="/products" className="hover:text-amber-700">Товары</Link>
-          <Link to="/cart" className="hover:text-amber-700">Корзина</Link>
+          {/* Все кнопки теперь синие */}
+          <Link
+            to="/cart"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          >
+            Корзина
+          </Link>
 
-          {/*  Мои заказы — показываем только авторизованным */}
+          <Link
+            to="/products"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          >
+            Каталог
+          </Link>
+
           {user && (
-            <Link to="/orders" className="hover:text-amber-700">
-              Мои заказы
-            </Link>
-          )}
+            <>
+              {user.role === 'ADMIN' && (
+                <Link
+                  to="/admin"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                >
+                  Админка
+                </Link>
+              )}
 
-          {/*  Админка — только для ADMIN */}
-          {user?.role === 'ADMIN' && (
-            <Link to="/admin" className="hover:text-amber-700">Админка</Link>
+              <Link
+                to="/orders"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                Мои заказы
+              </Link>
+            </>
           )}
 
           {user ? (
             <>
-              <span className="font-medium">{user.name}</span>
-              <button onClick={logout} className="btn btn-danger">
+              <button
+                onClick={logout}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
                 Выйти
               </button>
+              <span className="font-medium">{user.name}</span>
             </>
           ) : (
             <>
-              <Link to="/login" className="hover:text-amber-700">Вход</Link>
-              <Link to="/register" className="hover:text-amber-700">Регистрация</Link>
+              <Link
+                to="/register"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                Регистрация
+              </Link>
+
+              <Link
+                to="/login"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                Вход
+              </Link>
             </>
           )}
+
         </div>
       </div>
     </nav>

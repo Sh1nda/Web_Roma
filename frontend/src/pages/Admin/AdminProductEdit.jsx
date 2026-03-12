@@ -42,34 +42,69 @@ export default function AdminProductEdit() {
 
   return (
     <div className="max-w-xl">
-      <h1 className="text-3xl font-bold text-amber-800 mb-6">
+      <h1 className="text-3xl font-bold text-blue-700 mb-6">
         {isNew ? 'Создать товар' : 'Редактировать товар'}
       </h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
-        <input className="input" name="name" placeholder="Название"
-          value={form.name} onChange={handleChange} />
+        <input
+          className="input"
+          name="name"
+          placeholder="Название"
+          value={form.name}
+          onChange={handleChange}
+        />
 
-        <input className="input" name="slug" placeholder="Slug"
-          value={form.slug} onChange={handleChange} />
+        <input
+          className="input"
+          name="slug"
+          placeholder="Slug"
+          value={form.slug}
+          onChange={handleChange}
+        />
 
-        <textarea className="input" name="description" placeholder="Описание"
-          value={form.description} onChange={handleChange} />
+        <textarea
+          className="input"
+          name="description"
+          placeholder="Описание"
+          value={form.description}
+          onChange={handleChange}
+        />
 
-        <input className="input" name="price" placeholder="Цена"
-          value={form.price} onChange={handleChange} />
+        <input
+          className="input"
+          name="price"
+          placeholder="Цена"
+          value={form.price}
+          onChange={handleChange}
+        />
 
-        <input className="input" name="stock" placeholder="Остаток"
-          value={form.stock} onChange={handleChange} />
+        <input
+          className="input"
+          name="stock"
+          placeholder="Остаток"
+          value={form.stock}
+          onChange={handleChange}
+        />
 
-        <input className="input" name="imageUrl" placeholder="URL изображения"
-          value={form.imageUrl} onChange={handleChange} />
+        <input
+          className="input"
+          name="imageUrl"
+          placeholder="URL изображения"
+          value={form.imageUrl}
+          onChange={handleChange}
+        />
 
-        <input className="input" name="categoryId" placeholder="ID категории"
-          value={form.categoryId} onChange={handleChange} />
+        <input
+          className="input"
+          name="categoryId"
+          placeholder="ID категории"
+          value={form.categoryId}
+          onChange={handleChange}
+        />
 
-        <button className="btn btn-primary w-full">
+        <button className="btn bg-blue-600 text-white hover:bg-blue-700 w-full">
           {isNew ? 'Создать' : 'Сохранить'}
         </button>
 

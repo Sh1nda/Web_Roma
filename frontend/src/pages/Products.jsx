@@ -30,7 +30,9 @@ export default function Products() {
 
   return (
     <div className="container py-10">
-      <h1 className="text-3xl font-bold text-amber-800 mb-6">Каталог товаров</h1>
+      <h1 className="text-3xl font-bold text-blue-700 mb-6">
+        Каталог кроссовок
+      </h1>
 
       <CategoryList categories={categories} onSelect={filterByCategory} />
 

@@ -20,21 +20,37 @@ export default function AdminOrders() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-amber-800 mb-6">Заказы</h1>
+      <h1 className="text-3xl font-bold text-blue-700 mb-6">
+        Заказы
+      </h1>
 
       <div className="flex flex-col gap-6">
         {orders.map((o) => (
-          <div key={o.id} className="card">
-            <p className="text-xl font-bold">Заказ №{o.id}</p>
-            <p>Пользователь: {o.user.email}</p>
-            <p>Статус: {o.status}</p>
-            <p>Сумма: {o.total} ₽</p>
+          <div
+            key={o.id}
+            className="card border border-gray-200"
+          >
+            <p className="text-xl font-bold text-gray-900">
+              Заказ №{o.id}
+            </p>
 
-            <div className="flex gap-3 mt-3">
+            <p className="text-gray-700">
+              Пользователь: {o.user.email}
+            </p>
+
+            <p className="text-gray-700">
+              Статус: {o.status}
+            </p>
+
+            <p className="text-gray-900 font-semibold">
+              Сумма: {o.total} ₽
+            </p>
+
+            <div className="flex gap-3 mt-4 flex-wrap">
               {['PENDING','PAID','SHIPPED','COMPLETED','CANCELED'].map(s => (
                 <button
                   key={s}
-                  className="btn btn-secondary"
+                  className="btn bg-gray-200 hover:bg-gray-300 text-gray-800"
                   onClick={() => updateStatus(o.id, s)}
                 >
                   {s}

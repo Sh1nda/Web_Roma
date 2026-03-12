@@ -21,21 +21,25 @@ export default function ProductDetails() {
         <img
           src={product.imageUrl}
           alt={product.name}
-          className="rounded-lg shadow-md w-full h-80 object-cover"
+          className="rounded-xl shadow-lg w-full h-80 object-cover border border-gray-200"
         />
 
         <div>
-          <h1 className="text-3xl font-bold text-amber-800">{product.name}</h1>
+          <h1 className="text-3xl font-bold text-blue-700">
+            {product.name}
+          </h1>
 
-          <p className="text-gray-700 mt-4">{product.description}</p>
+          <p className="text-gray-700 mt-4 leading-relaxed">
+            {product.description}
+          </p>
 
-          <p className="text-3xl font-bold text-amber-700 mt-6">
+          <p className="text-3xl font-bold text-gray-900 mt-6">
             {product.price} ₽
           </p>
 
           <button
             onClick={() => addToCart(product)}
-            className="btn btn-primary mt-6"
+            className="btn bg-blue-600 text-white hover:bg-blue-700 mt-6"
           >
             Добавить в корзину
           </button>

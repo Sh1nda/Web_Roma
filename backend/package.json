@@ -1,9 +1,13 @@
-
 {
   "name": "coffee-accessories-shop-backend",
   "version": "1.0.0",
   "description": "Backend for Coffee Accessories Shop (курсовой проект)",
   "main": "src/server.js",
+
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
@@ -12,6 +16,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "node prisma/seed.js"
   },
+
   "keywords": [
     "node",
     "express",
@@ -20,10 +25,13 @@
     "coffee",
     "shop"
   ],
+
   "author": "Student",
   "license": "MIT",
+
   "dependencies": {
     "@prisma/client": "^5.10.0",
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.0",
@@ -31,6 +39,7 @@
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0"
   },
+
   "devDependencies": {
     "nodemon": "^3.0.3",
     "prisma": "^5.10.0"
